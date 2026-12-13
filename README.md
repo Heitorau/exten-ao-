@@ -1,39 +1,46 @@
 # Fotos para Codex (CMD e PowerShell)
 
-Baixa fotos de URLs HTTP/HTTPS, salva em uma pasta local e copia os caminhos completos para colar no Codex.
+Baixa fotos de URLs HTTP/HTTPS, abre a pasta das imagens e facilita arrastá-las para a conversa do Codex.
 
 ## Como baixar e começar
 
 1. Abra a página do [repositório no GitHub](https://github.com/Heitorau/exten-ao-).
-2. Clique no botão verde **Code** e escolha **Download ZIP**. Você também pode [baixar o ZIP diretamente](https://codeload.github.com/Heitorau/exten-ao-/zip/refs/heads/main).
-3. Quando o download terminar, abra o arquivo ZIP e clique em **Extrair tudo**.
-4. Abra a pasta extraída no Explorador de Arquivos.
-5. Clique na barra de endereço da pasta, digite `cmd` e pressione Enter para abrir o CMD nessa pasta. Para PowerShell, digite `powershell` e pressione Enter.
+2. Clique no botão verde **Code** e escolha **Download ZIP**. Também pode [baixar o ZIP diretamente](https://codeload.github.com/Heitorau/exten-ao-/zip/refs/heads/main).
+3. Quando terminar, abra o ZIP e clique em **Extrair tudo**.
+4. Abra a pasta extraída. Na barra de endereço do Explorador, digite `cmd` e pressione Enter para abrir o CMD nessa pasta. Para usar PowerShell, digite `powershell` e pressione Enter.
 
-## Usar no CMD
+## Baixar as fotos
 
-No CMD aberto dentro da pasta extraída, execute:
+Use o link direto da imagem, e não o endereço da página que contém a imagem. No navegador, clique com o botão direito na foto e escolha **Copiar endereço da imagem**.
+
+### CMD
 
 ```bat
-fotos-codex.cmd "https://exemplo.com/foto1.jpg" "https://exemplo.com/foto2.png"
+fotos-codex.cmd "https://exemplo.com/foto.jpg"
 ```
 
-## Usar no PowerShell
-
-No PowerShell aberto dentro da pasta extraída, execute:
+### PowerShell
 
 ```powershell
-.\baixar-fotos.ps1 "https://exemplo.com/foto1.jpg" "https://exemplo.com/foto2.png"
+.\baixar-fotos.ps1 "https://exemplo.com/foto.jpg"
 ```
 
-Troque os endereços de exemplo pelos links diretos das imagens. Por padrão, as fotos são salvas em uma pasta `fotos-codex` dentro do diretório atual. Os caminhos ficam copiados no clipboard; cole-os no Codex e anexe os arquivos.
+Troque o endereço de exemplo pelo link direto da foto. Para baixar várias, passe mais endereços entre aspas no mesmo comando.
 
-Para escolher onde salvar:
+## Arrastar a foto para o Codex
+
+1. Depois do download, o programa abre a pasta `fotos-codex` com as imagens.
+2. Deixe essa janela aberta e abra a conversa do Codex.
+3. Arraste o arquivo da foto da pasta para a caixa de mensagem do Codex.
+
+Por padrão, as fotos ficam em `fotos-codex` dentro do diretório atual. O programa também copia os caminhos dos arquivos para a área de transferência.
+
+Para escolher outra pasta no PowerShell:
 
 ```powershell
 .\baixar-fotos.ps1 "https://exemplo.com/foto.jpg" -Pasta "$env:USERPROFILE\Pictures\ParaCodex"
 ```
 
-Use `-SemClipboard` para não copiar os caminhos. O programa aceita várias URLs e não substitui arquivos já existentes. Alguns sites impedem downloads diretos ou exigem autenticação.
+Use `-SemClipboard` para não copiar os caminhos ou `-NaoAbrirPasta` para não abrir a pasta automaticamente. Alguns sites bloqueiam downloads diretos ou exigem autenticação.
 
 Requisitos: Windows PowerShell 5.1 ou PowerShell 7. Não requer dependências externas.
