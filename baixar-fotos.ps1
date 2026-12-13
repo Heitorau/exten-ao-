@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory = $true, Position = 0, ValueFromRemainingArguments = $true)]
     [string[]] $Url,
     [string] $Pasta = (Join-Path (Get-Location) 'fotos-codex'),
-    [switch] $SemClipboard
+    [switch] $SemClipboard,
+    [switch] $NaoAbrirPasta
 )
 
 $ErrorActionPreference = 'Stop'
@@ -37,7 +38,7 @@ foreach ($endereco in $Url) {
         $tipo = [string]$resposta.Headers['Content-Type']
         if ($tipo -and $tipo -notmatch '^image/') {
             Remove-Item -LiteralPath $destino -Force
-            Write-Warning "O endereço não retornou uma imagem ($tipo): $endereco"
+            Write-Warning "O endereço não retornou uma imagem ($tipo). Use o link direto da foto: $endereco"
             continue
         }
         $baixadas.Add($destino)
@@ -55,6 +56,10 @@ if ($baixadas.Count -eq 0) {
 }
 if (-not $SemClipboard) {
     Set-Clipboard -Value ($baixadas -join [Environment]::NewLine)
-    Write-Host 'Caminhos copiados. Cole no Codex e anexe as fotos.' -ForegroundColor Cyan
+    Write-Host 'Caminhos copiados para a área de transferência.' -ForegroundColor Cyan
+}
+if (-not $NaoAbrirPasta) {
+    Invoke-Item -LiteralPath $Pasta
+    Write-Host 'Arraste as fotos da pasta aberta para a conversa do Codex.' -ForegroundColor Cyan
 }
 Write-Host "Total: $($baixadas.Count) foto(s). Pasta: $Pasta"
